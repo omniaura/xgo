@@ -78,7 +78,12 @@ func TestEvalSymlinksMatchesFilepath(t *testing.T) {
 	}
 	mustMkdir("later")
 	mustWrite("later/c.go")
-	if got, err := evalSymlinks(filepath.Join(root, "later", "c.go")); err != nil || got != filepath.Join(root, "later", "c.go") {
-		t.Errorf("created directory: %q, %v", got, err)
+	laterPath := filepath.Join(root, "later", "c.go")
+	want, err := filepath.EvalSymlinks(laterPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, err := evalSymlinks(laterPath); err != nil || got != want {
+		t.Errorf("created directory: got %q, %v; want %q", got, err, want)
 	}
 }
