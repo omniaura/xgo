@@ -9,7 +9,7 @@ import (
 // these fields are automatically copied
 // from when running
 // `go run ./script/generate runtime/core/version.go`
-const VERSION = "1.4.0"
+const VERSION = "1.7.1"
 const REVISION = "063ae83b6e0610c3eae2438af85441d3b94445d3+1"
 const NUMBER = 703
 
