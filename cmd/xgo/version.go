@@ -6,9 +6,9 @@ import "fmt"
 // which also tags the release; `go run ./script/release bump-core`
 // moves REVISION and NUMBER together with the core ones below.
 // They are no longer stamped on every commit.
-const VERSION = "1.7.0"
-const REVISION = "9112d24c669669d465a2296448e5ff7898135713+1"
-const NUMBER = 702
+const VERSION = "1.7.1"
+const REVISION = "063ae83b6e0610c3eae2438af85441d3b94445d3+1"
+const NUMBER = 703
 
 // Rationale: xgo consists of these modules:
 //
@@ -38,8 +38,8 @@ const NUMBER = 702
 // to update, run `go run ./script/release bump-core`, it sets both groups
 // of constants to the current commit and regenerates the runtime copies.
 const CORE_VERSION = "1.4.0"
-const CORE_REVISION = "2f3b5fcd343acae359971153d341e14f65b64756+1"
-const CORE_NUMBER = 700
+const CORE_REVISION = "063ae83b6e0610c3eae2438af85441d3b94445d3+1"
+const CORE_NUMBER = 703
 
 func getRevision() string {
 	return formatRevision(VERSION, REVISION, NUMBER)
