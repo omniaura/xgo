@@ -9,9 +9,9 @@ import (
 // these fields are automatically copied
 // from when running
 // `go run ./script/generate runtime/core/version.go`
-const VERSION = "1.4.0"
-const REVISION = "2f3b5fcd343acae359971153d341e14f65b64756+1"
-const NUMBER = 700
+const VERSION = "1.7.1"
+const REVISION = "063ae83b6e0610c3eae2438af85441d3b94445d3+1"
+const NUMBER = 703
 
 // these fields will be filled by compiler when xgo builds with xgo/runtime
 // see CORE_VERSION in cmd/xgo/version.go
