@@ -702,39 +702,19 @@ func (c *Scope) resolveFieldToObject(valType types.Type, fieldName string, onDet
 				Recv: resolvedNamedType,
 				// TODO params
 			}
-		} else {
-			// check fields
-			var isPtr bool
-			valType := valType.Underlying()
-			if rawPtr, ok := valType.(types.RawPtr); ok {
-				isPtr = true
-				valType = rawPtr.Elem
-			}
-			ud, ok := valType.(types.Struct)
-			if ok {
-				var fieldType types.Type
-				for _, field := range ud.Fields {
-					if field.Name == fieldName {
-						fieldType = field.Type
-						break
-					}
-				}
-				// struct X{ *Reader }
-				// x:=&X{}
-				// x.Reader -> *Reader
-				if fieldType != nil && !types.IsUnknown(fieldType) {
-					v := types.Value{
-						Type_: fieldType,
-					}
-					// comment the following code due to: https://github.com/xhd2015/xgo/issues/361
-					_ = isPtr
-					// if isPtr && !types.IsPointer(fieldType) {
-					// 	return types.Pointer{
-					// 		Value: v,
-					// 	}
-					// }
-					return v
-				}
+		}
+		resolveType = valType.Underlying()
+		if ptr, ok := resolveType.(types.RawPtr); ok {
+			resolveType = ptr.Elem
+		}
+	}
+
+	// Resolve fields on anonymous structs too, so a later pointer method
+	// can mark the entire selector chain as requiring an address.
+	if st, ok := resolveType.(types.Struct); ok {
+		for _, field := range st.Fields {
+			if field.Name == fieldName && field.Type != nil && !types.IsUnknown(field.Type) {
+				return types.Value{Type_: field.Type}
 			}
 		}
 	}
